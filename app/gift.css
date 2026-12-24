@@ -1,0 +1,719 @@
+/*
+ * Gift Envelope's look: wrapping paper on the left, a cream letter on the
+ * right, and a tomato red envelope that really has a flap. Colours, corners,
+ * shadows and type are read by name from `tokens.css` and `fonts.css`.
+ */
+
+.gift-page {
+  min-height: 100dvh;
+}
+
+.gift-first {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  background-color: var(--background);
+  background-image: repeating-linear-gradient(118deg, transparent 0 1.6rem, var(--accent) 1.6rem 1.7rem, transparent 1.7rem 1.95rem, var(--accent) 1.95rem 2.05rem);
+}
+
+.gift-heading {
+  margin: 0;
+  font-size: 1.625rem;
+  line-height: 1.15;
+}
+
+.gift-quiet {
+  margin: 0;
+  max-width: 60ch;
+  color: var(--muted-foreground);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.gift-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.75rem 1.25rem 2rem;
+}
+
+.gift-masthead h1 {
+  font-size: clamp(2.5rem, 6vw, 4.25rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.gift-tagline {
+  margin: 0.75rem 0 0;
+  max-width: 36ch;
+  font-size: 1.1875rem;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.gift-stage-scene {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.gift-stage-under {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+}
+
+.gift-tag {
+  padding: 0.15rem 0.7rem;
+  border: 1px dashed var(--foreground);
+  border-radius: var(--radius);
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 0.9375rem;
+}
+
+.gift-network {
+  margin-top: 0.9rem;
+  height: auto;
+  padding: 0.2rem 0.7rem;
+  border-color: var(--foreground);
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 0.9375rem;
+}
+
+/* The envelope. Its width decides every other size in it. */
+.gift-art {
+  position: relative;
+  width: min(100%, 27rem);
+  margin-top: min(40%, 10.8rem);
+  aspect-ratio: 3 / 2;
+  container-type: inline-size;
+  perspective: 60rem;
+}
+
+.gift-art[data-size="large"][data-state="closed"] {
+  margin-top: 0.5rem;
+}
+
+.gift-art[data-size="small"] {
+  flex: none;
+  width: 13rem;
+  margin-top: 0;
+}
+
+.gift-art[data-size="small"] .gift-art-label {
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+.gift-art[data-size="small"][data-state="opened"] {
+  width: 17rem;
+  margin-top: 7rem;
+}
+
+.gift-art[data-size="small"] .gift-art-card {
+  translate: 0 -54%;
+}
+
+.gift-art-back,
+.gift-art-front {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+}
+
+.gift-art-back {
+  background: color-mix(in oklab, var(--primary) 72%, var(--foreground));
+  box-shadow: var(--shadow);
+}
+
+.gift-art-card {
+  position: absolute;
+  inset: 4% 6% 2%;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 2cqw;
+  padding: 5cqw 6cqw;
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+  color: var(--card-foreground);
+  text-align: center;
+  translate: 0 -42%;
+}
+
+.gift-art-amount {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: clamp(1.0625rem, 8cqw, 2.25rem);
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.gift-art-note {
+  margin: 0;
+  font-size: clamp(0.875rem, 4.6cqw, 1.25rem);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.gift-art-front {
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  padding: 0 6cqw 5cqw;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%);
+}
+
+.gift-art-label {
+  margin: 0;
+  max-width: 100%;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: clamp(0.9375rem, 5cqw, 1.375rem);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.gift-art-flap {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 4;
+  height: 60%;
+  background: color-mix(in oklab, var(--primary) 86%, var(--foreground));
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top;
+}
+
+.gift-art:is([data-state="open"], [data-state="opened"]) .gift-art-flap {
+  z-index: 1;
+  background: color-mix(in oklab, var(--primary) 42%, var(--card));
+  transform: rotateX(180deg);
+}
+
+.gift-art-seal {
+  position: absolute;
+  top: 58%;
+  left: 50%;
+  z-index: 5;
+  display: grid;
+  width: 17%;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 2px solid var(--primary);
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--primary);
+  translate: -50% -50%;
+}
+
+.gift-art-seal svg {
+  width: 52%;
+  height: 52%;
+}
+
+/* The flap lifts once, then the card comes up. */
+@keyframes gift-flap {
+  0% {
+    z-index: 4;
+    background: color-mix(in oklab, var(--primary) 86%, var(--foreground));
+    transform: rotateX(0);
+  }
+  50% {
+    z-index: 4;
+    background: color-mix(in oklab, var(--primary) 86%, var(--foreground));
+    transform: rotateX(90deg);
+  }
+  51% {
+    z-index: 1;
+    background: color-mix(in oklab, var(--primary) 42%, var(--card));
+  }
+  100% {
+    z-index: 1;
+    background: color-mix(in oklab, var(--primary) 42%, var(--card));
+    transform: rotateX(180deg);
+  }
+}
+
+@keyframes gift-card {
+  from {
+    translate: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gift-art[data-size="large"] {
+    transition: margin-top 500ms ease;
+  }
+
+  .gift-art[data-state="opened"] .gift-art-flap {
+    animation: gift-flap 700ms ease-in-out;
+  }
+
+  .gift-art[data-state="opened"] .gift-art-card {
+    animation: gift-card 600ms ease-out 550ms backwards;
+  }
+}
+
+/* Three dates on a line. */
+.gift-dates {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 34rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gift-dates li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding-top: 1.3rem;
+  line-height: 1.3;
+}
+
+.gift-dates li::before {
+  content: "";
+  position: absolute;
+  top: 0.4rem;
+  left: 0;
+  right: -0.75rem;
+  border-top: 2px solid var(--foreground);
+}
+
+.gift-dates li:last-child::before {
+  right: 0;
+  border-top-style: dashed;
+}
+
+.gift-dates li::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0.9rem;
+  height: 0.9rem;
+  border: 2px solid var(--foreground);
+  border-radius: 50%;
+  background: var(--card);
+}
+
+.gift-dates li:nth-child(2)::after {
+  background: var(--primary);
+}
+
+.gift-dates-name {
+  font-size: 0.9375rem;
+}
+
+.gift-dates-day {
+  font-weight: 700;
+}
+
+.gift-dates-time {
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The letter: the wallet, then the form. */
+.gift-letter {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.75rem 1.25rem 2.25rem;
+  background: var(--card);
+  color: var(--card-foreground);
+}
+
+.gift-letter .st-card {
+  --card-spacing: 0rem;
+  gap: 0.75rem;
+  padding: 0 0 1.5rem;
+  border-bottom: 1px dashed var(--input);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+}
+
+.gift-letter .st-card [data-slot="button"] {
+  height: 2.6rem;
+  padding-inline: 1.1rem;
+  font-size: 1rem;
+}
+
+.gift-letter .st-wallet-facts {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 1.25rem;
+}
+
+.gift-letter .st-wallet-facts dd {
+  margin: 0;
+}
+
+.gift-letter .st-wallet-balance {
+  font-size: 1.5rem;
+}
+
+.gift-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.gift-form [data-slot="field"] {
+  gap: 0.35rem;
+}
+
+.gift-form :is([data-slot="field-label"], legend, .gift-day > label) {
+  padding: 0;
+  color: var(--card-foreground);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.gift-form [data-slot="input"] {
+  height: 2.75rem;
+  background: var(--popover);
+  color: var(--popover-foreground);
+  font-size: 1rem;
+}
+
+.gift-form :is([data-slot="field-description"], [data-slot="field-error"]) {
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.gift-form [data-slot="field-error"] {
+  font-weight: 700;
+}
+
+.gift-amount {
+  display: grid;
+  grid-template-columns: minmax(0, 11rem) auto;
+  align-items: center;
+  justify-content: start;
+  gap: 0.75rem;
+}
+
+.gift-opens {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.gift-opens legend {
+  margin-bottom: 0.4rem;
+}
+
+.gift-choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.gift-choice [data-slot="button"] {
+  height: 2.5rem;
+  padding-inline: 1rem;
+  border-color: var(--input);
+  background: var(--popover);
+  color: var(--popover-foreground);
+  font-size: 1rem;
+}
+
+.gift-choice [data-slot="button"][aria-pressed="true"] {
+  border-color: var(--foreground);
+  background: var(--foreground);
+  color: var(--background);
+}
+
+.gift-when {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+.gift-form .gift-day {
+  display: flex;
+  flex: 1 1 12rem;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.gift-day [data-slot="button"] {
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+.gift-day > [role="status"] {
+  margin: 0;
+  font-size: 0.9375rem;
+}
+
+.gift-day > [role="status"]:empty {
+  display: none;
+}
+
+.gift-form .gift-time {
+  flex: 0 1 8.5rem;
+}
+
+/* The browser draws this field's clock itself. */
+.dark .gift-time [data-slot="input"] {
+  color-scheme: dark;
+}
+
+.gift-form .gift-days {
+  flex: 0 1 9.5rem;
+}
+
+.gift-in-words {
+  margin: 0;
+  padding-left: 0.8rem;
+  border-left: 3px solid var(--primary);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.gift-label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.gift-count {
+  color: var(--muted-foreground);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.gift-count[data-over="true"] {
+  color: var(--destructive);
+  font-weight: 700;
+}
+
+.gift-send {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.gift-main-button {
+  height: 3.1rem;
+  padding-inline: 1.75rem;
+  font-size: 1.125rem;
+}
+
+/* A quiet press: the look of a link on the kit's button. */
+.gift-page .gift-link {
+  height: auto;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 1rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* The two lists. */
+.gift-lists [data-slot="button"]:not(.gift-link) {
+  height: 2.6rem;
+  padding-inline: 1.1rem;
+  border-color: var(--input);
+  font-size: 1rem;
+}
+
+.gift-lists {
+  display: grid;
+  gap: 2.75rem;
+  max-width: 96rem;
+  margin: 0 auto;
+  padding: 2.75rem 1.25rem;
+}
+
+.gift-lists-line {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.gift-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.gift-items {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gift-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.gift-item[data-gift="back"] .gift-art {
+  opacity: 0.55;
+}
+
+.gift-item-words {
+  display: flex;
+  flex: 1 1 14rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.gift-status {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.gift-note-line {
+  display: grid;
+  gap: 0.15rem;
+  margin: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.gift-note-said {
+  margin: 0;
+}
+
+.gift-sent {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  justify-items: start;
+  gap: 0.6rem 1rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--input);
+}
+
+.gift-sent > :not(.gift-sent-amount, .gift-sent-to) {
+  grid-column: 1 / -1;
+}
+
+.gift-sent-amount {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: 1.5rem;
+  line-height: 1.15;
+}
+
+.gift-sent-to {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.gift-lists-foot {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+/* What a person should know before sealing. */
+.gift-know {
+  display: grid;
+  gap: 1rem;
+  max-width: 96rem;
+  margin: 0 auto;
+  padding: 0 1.25rem 3rem;
+}
+
+.gift-know ul {
+  display: grid;
+  gap: 0.9rem 2.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gift-know li {
+  max-width: 46ch;
+  padding-top: 0.75rem;
+  border-top: 2px solid var(--foreground);
+}
+
+.gift-know > p {
+  margin: 0;
+}
+
+@media (min-width: 40rem) {
+  .gift-know ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .gift-first {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  }
+
+  .gift-stage {
+    height: min(100dvh, 62rem);
+    padding: 2.5rem 3rem;
+  }
+
+  .gift-letter {
+    padding: 2.25rem 3rem 2.5rem;
+  }
+
+  .gift-lists {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 4rem;
+    padding-inline: 3rem;
+  }
+
+  .gift-lists-foot,
+  .gift-lists-line {
+    grid-column: 1 / -1;
+  }
+
+  .gift-know {
+    padding-inline: 3rem;
+  }
+
+  .gift-know ul {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
